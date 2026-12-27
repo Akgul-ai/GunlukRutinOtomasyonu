@@ -26,17 +26,14 @@ namespace GunlukRutinOtomasyonu
         // RutinPro Renk Paleti (HTML tasarımından birebir)
         // RutinPro Modern Pastel Renk Paleti
         // RutinPro Yılbaşı Konsepti - Modern Pastel Çam Yeşili & Krem Palet
-        private readonly Color _bgSurface = Color.FromArgb(244, 247, 246);      // Açık kar beyazı/yeşil ana zemin
-        private readonly Color _bgSidebar = Color.FromArgb(236, 241, 239);      // Sol menü yumuşak gri-yeşil
-        private readonly Color _bgCard = Color.White;                           // Form ve tablo kartları (#FFFFFF)
-        private readonly Color _borderColor = Color.FromArgb(215, 224, 220);    // İnce pastel çam-gri kenarlık
-        private readonly Color _primaryColor = Color.FromArgb(14, 71, 56);      // Koyu çam yeşili ana vurgu
-        private readonly Color _successColor = Color.FromArgb(15, 118, 86);     // Canlı çam yeşili
-        private readonly Color _warningColor = Color.FromArgb(180, 95, 6);      // Sıcak altın/kehribar
-        private readonly Color _secondaryColor = Color.FromArgb(155, 28, 28);   // Yılbaşı bordosu/kırmızısı
-        private readonly Color _textDark = Color.FromArgb(20, 38, 32);          // Koyu çam-siyah yazı
-        private readonly Color _textMuted = Color.FromArgb(95, 115, 108);       // İkincil gri-yeşil yazı
-        // Sayfa Panelleri (Sidebar ile geçiş)
+        private readonly Color _bgSidebar = Color.FromArgb(22, 38, 59);        // Koyu Lacivert Sol Menü (#16263B)
+        private readonly Color _bgSurface = Color.FromArgb(241, 245, 249);     // Açık Buz Mavisi Arka Plan
+        private readonly Color _primaryColor = Color.FromArgb(30, 48, 72);     // Aktif Buton / Başlık Laciverti
+        private readonly Color _secondaryColor = Color.FromArgb(51, 65, 85);   // İkincil Koyu Gri-Mavi
+        private readonly Color _successColor = Color.FromArgb(30, 48, 72);     // Güncelle vb. için uyumlu ton
+        private readonly Color _textDark = Color.FromArgb(15, 23, 42);         // Koyu Yazı
+        private readonly Color _textMuted = Color.FromArgb(100, 116, 139);     // İkincil Soluk Yazı
+        private readonly Color _borderColor = Color.FromArgb(226, 232, 240);   // İnce Kart Çerçevesi
         private PanelControl _pnlGunluk;
         private PanelControl _pnlIstatistik;
         private PanelControl _pnlAiKoc;
@@ -125,13 +122,13 @@ namespace GunlukRutinOtomasyonu
             {
                 Text = "RutinPro",
                 Location = new Point(68, 22),
-                Appearance = { Font = new Font("Segoe UI", 12.5f, FontStyle.Bold), ForeColor = _textDark, Options = { UseFont = true, UseForeColor = true } }
+                Appearance = { Font = new Font("Segoe UI", 12.5f, FontStyle.Bold), ForeColor = Color.White, Options = { UseFont = true, UseForeColor = true } }
             };
             LabelControl lblSubBrand = new LabelControl
             {
                 Text = "Alışkanlık Takibi",
                 Location = new Point(68, 43),
-                Appearance = { Font = new Font("Segoe UI", 8.5f), ForeColor = _textMuted, Options = { UseFont = true, UseForeColor = true } }
+                Appearance = { Font = new Font("Segoe UI", 8.5f), ForeColor = Color.FromArgb(148, 163, 184), Options = { UseFont = true, UseForeColor = true } }
             };
             sidebar.Controls.AddRange(new Control[] { brandIcon, lblBrand, lblSubBrand });
 
@@ -219,19 +216,18 @@ namespace GunlukRutinOtomasyonu
 
             // 4'lü KPI Özet Kartları
             // 4'lü KPI Özet Kartları
-            _lblToplamVal = KpiKartEkle(_pnlGunluk, 32, 98, 225, "Toplam Rutin", "0", "Aktif günlük alışkanlık", _textDark, Color.FromArgb(224, 219, 255));          // Lavanta
-            _lblTamamlananVal = KpiKartEkle(_pnlGunluk, 273, 98, 225, "Tamamlanan", "0", "Bugün işaretlenenler", _successColor, Color.FromArgb(209, 250, 229));     // Nane Yeşili
-            _lblBekleyenVal = KpiKartEkle(_pnlGunluk, 514, 98, 225, "Bekleyen", "0", "Gün sonuna kadar kalan", _warningColor, Color.FromArgb(255, 237, 213));         // Şeftali
-
+            _lblToplamVal = KpiKartEkle(_pnlGunluk, 32, 98, 225, "Toplam Rutin", "0", "Aktif günlük alışkanlık", _textDark, Color.White);
+            _lblTamamlananVal = KpiKartEkle(_pnlGunluk, 273, 98, 225, "Tamamlanan", "0", "Bugün işaretlenenler", _textDark, Color.White);
+            _lblBekleyenVal = KpiKartEkle(_pnlGunluk, 514, 98, 225, "Bekleyen", "0", "Gün sonuna kadar kalan", _textDark, Color.White);
             // 4. Kart: İlerleme Çubuğu Kartı
-            PanelControl cardProg = KartOlustur(755, 98, 235, 135, Color.FromArgb(204, 251, 241));                                                                    // Turkuaz
-            LabelControl lblProgTitle = new LabelControl { Text = "Günlük İlerleme", Location = new Point(16, 14), Appearance = { Font = new Font("Segoe UI", 9f, FontStyle.Bold), ForeColor = _textMuted, Options = { UseFont = true, UseForeColor = true } } };
+            PanelControl cardProg = KartOlustur(755, 98, 235, 135, Color.White);
+            LabelControl lblProgTitle = new LabelControl { Text = "Günlük İlerleme", Location = new Point(16, 14), Appearance = { Font = new Font("Segoe UI", 9.5f, FontStyle.Bold), ForeColor = _textDark, Options = { UseFont = true, UseForeColor = true } } };
             _lblYuzdeVal = new LabelControl { Text = "%0", Location = new Point(178, 12), Appearance = { Font = new Font("Segoe UI", 11f, FontStyle.Bold), ForeColor = _primaryColor, Options = { UseFont = true, UseForeColor = true } } };
             _progressBar = new ProgressBarControl
             {
                 Location = new Point(16, 48),
                 Size = new Size(203, 18),
-                Properties = { ShowTitle = false, PercentView = true, StartColor = _successColor, EndColor = Color.FromArgb(34, 197, 94) }
+                Properties = { ShowTitle = false, PercentView = true, StartColor = _primaryColor, EndColor = _primaryColor }
             };
             _lblProgressCaption = new LabelControl { Text = "0 / 0 rutin tamamlandı", Location = new Point(16, 78), Appearance = { Font = new Font("Segoe UI", 8.5f), ForeColor = _textMuted, Options = { UseFont = true, UseForeColor = true } } };
             cardProg.Controls.AddRange(new Control[] { lblProgTitle, _lblYuzdeVal, _progressBar, _lblProgressCaption });
@@ -346,7 +342,7 @@ namespace GunlukRutinOtomasyonu
 
         private PanelControl KartOlustur(int x, int y, int w, int h, Color? ozelArkaPlan = null)
         {
-            Color bg = ozelArkaPlan ?? _bgCard;
+            Color bg = ozelArkaPlan ?? Color.White;
             PanelControl pnl = new PanelControl
             {
                 Location = new Point(x, y),
