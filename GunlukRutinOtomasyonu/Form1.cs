@@ -26,14 +26,15 @@ namespace GunlukRutinOtomasyonu
         // RutinPro Renk Paleti (HTML tasarımından birebir)
         // RutinPro Modern Pastel Renk Paleti
         // RutinPro Yılbaşı Konsepti - Modern Pastel Çam Yeşili & Krem Palet
-        private readonly Color _bgSidebar = Color.FromArgb(22, 38, 59);        // Koyu Lacivert Sol Menü (#16263B)
-        private readonly Color _bgSurface = Color.FromArgb(241, 245, 249);     // Açık Buz Mavisi Arka Plan
-        private readonly Color _primaryColor = Color.FromArgb(30, 48, 72);     // Aktif Buton / Başlık Laciverti
-        private readonly Color _secondaryColor = Color.FromArgb(51, 65, 85);   // İkincil Koyu Gri-Mavi
-        private readonly Color _successColor = Color.FromArgb(30, 48, 72);     // Güncelle vb. için uyumlu ton
-        private readonly Color _textDark = Color.FromArgb(15, 23, 42);         // Koyu Yazı
-        private readonly Color _textMuted = Color.FromArgb(100, 116, 139);     // İkincil Soluk Yazı
-        private readonly Color _borderColor = Color.FromArgb(226, 232, 240);   // İnce Kart Çerçevesi
+        private readonly Color _bgSidebar = Color.FromArgb(7, 13, 25);    // Daha Koyu Lacivert Sol Menü
+        private readonly Color _bgSurface = Color.FromArgb(11, 18, 32);   // Koyu Lacivert Ana Arka Plan
+        private readonly Color _cardDark = Color.FromArgb(17, 28, 45);   // Kart İçi (Yeni ekledik)
+        private readonly Color _primaryColor = Color.FromArgb(59, 130, 246); // Canlı Mavi (+ Ekle, vurgular)
+        private readonly Color _secondaryColor = Color.FromArgb(30, 41, 59); // İkincil Koyu Gri-Mavi (Pasif butonlar)
+        private readonly Color _successColor = Color.FromArgb(16, 185, 129); // Yeşil (Tamamlandı rozetleri)
+        private readonly Color _textDark = Color.FromArgb(241, 245, 249);// Kırık Beyaz (Ana yazılar - isim aynı kaldı, hata vermez)
+        private readonly Color _textMuted = Color.FromArgb(148, 163, 184);// Açık Gri (İkincil soluk yazılar)
+        private readonly Color _borderColor = Color.FromArgb(30, 41, 59);   // İnce Koyu Kart Çerçevesi
         private PanelControl _pnlGunluk;
         private PanelControl _pnlIstatistik;
         private PanelControl _pnlAiKoc;
@@ -216,17 +217,17 @@ namespace GunlukRutinOtomasyonu
 
             // 4'lü KPI Özet Kartları
             // 4'lü KPI Özet Kartları
-            _lblToplamVal = KpiKartEkle(_pnlGunluk, 32, 98, 225, "Toplam Rutin", "0", "Aktif günlük alışkanlık", _textDark, Color.White);
-            _lblTamamlananVal = KpiKartEkle(_pnlGunluk, 273, 98, 225, "Tamamlanan", "0", "Bugün işaretlenenler", _textDark, Color.White);
-            _lblBekleyenVal = KpiKartEkle(_pnlGunluk, 514, 98, 225, "Bekleyen", "0", "Gün sonuna kadar kalan", _textDark, Color.White);
+            _lblToplamVal = KpiKartEkle(_pnlGunluk, 32, 98, 283, "Toplam Rutin", "0", "Aktif günlük alışkanlık", _textDark, Color.White);
+            _lblTamamlananVal = KpiKartEkle(_pnlGunluk, 335, 98, 283, "Tamamlanan", "0", "Bugün işaretlenenler", _textDark, Color.White);
+            _lblBekleyenVal = KpiKartEkle(_pnlGunluk, 638, 98, 283, "Bekleyen", "0", "Gün sonuna kadar kalan", _textDark, Color.White);
             // 4. Kart: İlerleme Çubuğu Kartı
-            PanelControl cardProg = KartOlustur(755, 98, 235, 135, Color.White);
+            PanelControl cardProg = KartOlustur(941, 98, 283, 135, _cardDark); 
             LabelControl lblProgTitle = new LabelControl { Text = "Günlük İlerleme", Location = new Point(16, 14), Appearance = { Font = new Font("Segoe UI", 9.5f, FontStyle.Bold), ForeColor = _textDark, Options = { UseFont = true, UseForeColor = true } } };
-            _lblYuzdeVal = new LabelControl { Text = "%0", Location = new Point(178, 12), Appearance = { Font = new Font("Segoe UI", 11f, FontStyle.Bold), ForeColor = _primaryColor, Options = { UseFont = true, UseForeColor = true } } };
+            _lblYuzdeVal = new LabelControl { Text = "%0", Location = new Point(225, 12), Appearance = { Font = new Font("Segoe UI", 11f, FontStyle.Bold), ForeColor = _primaryColor, Options = { UseFont = true, UseForeColor = true } } };
             _progressBar = new ProgressBarControl
             {
                 Location = new Point(16, 48),
-                Size = new Size(203, 18),
+                Size = new Size(251, 18),
                 Properties = { ShowTitle = false, PercentView = true, StartColor = _primaryColor, EndColor = _primaryColor }
             };
             _lblProgressCaption = new LabelControl { Text = "0 / 0 rutin tamamlandı", Location = new Point(16, 78), Appearance = { Font = new Font("Segoe UI", 8.5f), ForeColor = _textMuted, Options = { UseFont = true, UseForeColor = true } } };
@@ -234,7 +235,7 @@ namespace GunlukRutinOtomasyonu
             _pnlGunluk.Controls.Add(cardProg);
 
             // Hızlı Ekleme Kartı
-            PanelControl cardAdd = KartOlustur(32, 228, 958, 86);
+            PanelControl cardAdd = KartOlustur(32, 336, 1194, 86);
             LabelControl l1 = new LabelControl { Text = "Alışkanlık Adı", Location = new Point(18, 14), Appearance = { Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = _textDark, Options = { UseFont = true, UseForeColor = true } } };
             LabelControl l2 = new LabelControl { Text = "Kategori", Location = new Point(400, 14), Appearance = { Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = _textDark, Options = { UseFont = true, UseForeColor = true } } };
             LabelControl l3 = new LabelControl { Text = "Hedef Saat", Location = new Point(620, 14), Appearance = { Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = _textDark, Options = { UseFont = true, UseForeColor = true } } };
@@ -249,7 +250,7 @@ namespace GunlukRutinOtomasyonu
             _pnlGunluk.Controls.Add(cardAdd);
 
             // Tablo Kartı
-            PanelControl cardTable = KartOlustur(32, 330, 1194, 390);
+            PanelControl cardTable = KartOlustur(32, 438, 1194, 325);
             LabelControl lblTabloBaslik = new LabelControl { Text = "Bugünkü Rutinler", Location = new Point(18, 18), Appearance = { Font = new Font("Segoe UI", 12f, FontStyle.Bold), ForeColor = _textDark, Options = { UseFont = true, UseForeColor = true } } };
 
             _cmbFiltre = new ComboBoxEdit { Location = new Point(766, 16), Size = new Size(165, 30), Font = new Font("Segoe UI", 9.5f) };
@@ -261,12 +262,12 @@ namespace GunlukRutinOtomasyonu
 
             gridAliskanliklar.Parent = cardTable;
             gridAliskanliklar.Location = new Point(18, 58);
-            gridAliskanliklar.Size = new Size(1158, 268);
+            gridAliskanliklar.Size = new Size(1158, 200);
 
             // Tablo Altı Aksiyon Butonları
-            btnTamamla.Parent = cardTable; btnTamamla.Text = "✓ Tamamlandı İşaretle"; btnTamamla.Location = new Point(18, 338); btnTamamla.Size = new Size(195, 36);
-            btnGuncelle.Parent = cardTable; btnGuncelle.Text = "Güncelle"; btnGuncelle.Location = new Point(225, 338); btnGuncelle.Size = new Size(130, 36);
-            btnSil.Parent = cardTable; btnSil.Text = "Sil"; btnSil.Location = new Point(367, 338); btnSil.Size = new Size(110, 36);
+            btnTamamla.Parent = cardTable; btnTamamla.Text = "✓ Tamamlandı İşaretle"; btnTamamla.Location = new Point(18, 270); btnTamamla.Size = new Size(195, 36);
+            btnGuncelle.Parent = cardTable; btnGuncelle.Text = "Güncelle"; btnGuncelle.Location = new Point(225, 270); btnGuncelle.Size = new Size(130, 36);
+            btnSil.Parent = cardTable; btnSil.Text = "Sil"; btnSil.Location = new Point(367, 270); btnSil.Size = new Size(110, 36);
 
             ButonStilVer(btnTamamla, _primaryColor, Color.White);                        // Koyu çam yeşili
             ButonStilVer(btnGuncelle, Color.FromArgb(25, 95, 76), Color.White);          // Orta çam yeşili
@@ -274,7 +275,12 @@ namespace GunlukRutinOtomasyonu
 
             cardTable.Controls.AddRange(new Control[] { lblTabloBaslik, _cmbFiltre, _searchControl });
             _pnlGunluk.Controls.Add(cardTable);
-
+            KutuKoyuStilVer(textBaslik);
+            KutuKoyuStilVer(cmbKategori);
+            KutuKoyuStilVer(timeHedef);
+            KutuKoyuStilVer(_cmbFiltre);
+            KutuKoyuStilVer(_searchControl);
+            textBaslik.Properties.NullValuePrompt = "Örn: 20 Dakika İngilizce Okuma";
             // 2. SAYFA: İSTATİSTİKLER & GRAFİKLER
             _pnlIstatistik = new PanelControl { Dock = DockStyle.Fill, Visible = false, BorderStyle = BorderStyles.NoBorder, Appearance = { BackColor = _bgSurface, Options = { UseBackColor = true } } };
             LabelControl lblIstTitle = new LabelControl { Text = "İstatistikler & Grafikler", Location = new Point(32, 24), Appearance = { Font = new Font("Segoe UI", 18f, FontStyle.Bold), ForeColor = _textDark, Options = { UseFont = true, UseForeColor = true } } };
@@ -313,36 +319,46 @@ namespace GunlukRutinOtomasyonu
             gridView1.OptionsSelection.EnableAppearanceFocusedCell = false;
 
             // Başlık görünümü
-            gridView1.Appearance.HeaderPanel.BackColor = Color.FromArgb(241, 245, 249);
+            // Başlık görünümü
+            gridView1.Appearance.HeaderPanel.BackColor = _bgSurface;
             gridView1.Appearance.HeaderPanel.ForeColor = _textMuted;
             gridView1.Appearance.HeaderPanel.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
             gridView1.Appearance.HeaderPanel.Options.UseBackColor = true;
             gridView1.Appearance.HeaderPanel.Options.UseForeColor = true;
             gridView1.Appearance.HeaderPanel.Options.UseFont = true;
-            gridView1.Appearance.Row.Font = new Font("Segoe UI", 9.5f);
 
-            // Seçili satırın turkuaz vurgusu
-            Color seciliTurkuaz = Color.FromArgb(230, 240, 235); // Yumuşak çam yeşili (#E6F0EB)
-            gridView1.Appearance.FocusedRow.BackColor = seciliTurkuaz;
+            // Satır ve boş alan koyu tema görünümü
+            gridView1.Appearance.Row.BackColor = _cardDark;
+            gridView1.Appearance.Row.ForeColor = _textDark;
+            gridView1.Appearance.Row.Font = new Font("Segoe UI", 9.5f);
+            gridView1.Appearance.Row.Options.UseBackColor = true;
+            gridView1.Appearance.Row.Options.UseForeColor = true;
+            gridView1.Appearance.Empty.BackColor = _cardDark;
+            gridView1.Appearance.Empty.Options.UseBackColor = true;
+
+            // Seçili satırın koyu vurgusu
+            Color seciliKoyu = Color.FromArgb(30, 41, 59); // Koyu slate vurgu
+            gridView1.Appearance.FocusedRow.BackColor = seciliKoyu;
             gridView1.Appearance.FocusedRow.ForeColor = _textDark;
             gridView1.Appearance.FocusedRow.Options.UseBackColor = true;
             gridView1.Appearance.FocusedRow.Options.UseForeColor = true;
 
-            gridView1.Appearance.SelectedRow.BackColor = seciliTurkuaz;
+            gridView1.Appearance.SelectedRow.BackColor = seciliKoyu;
             gridView1.Appearance.SelectedRow.ForeColor = _textDark;
             gridView1.Appearance.SelectedRow.Options.UseBackColor = true;
             gridView1.Appearance.SelectedRow.Options.UseForeColor = true;
+
+           
             gridView1.RowStyle -= gridView1_RowStyle;
             gridView1.RowStyle += gridView1_RowStyle;
-            gridView1.FocusedRowChanged -= gridView1_FocusedRowChanged;
-            gridView1.FocusedRowChanged += gridView1_FocusedRowChanged;
+           
 
             _alertControl = new AlertControl();
         }
 
         private PanelControl KartOlustur(int x, int y, int w, int h, Color? ozelArkaPlan = null)
         {
-            Color bg = ozelArkaPlan ?? Color.White;
+            Color bg = ozelArkaPlan ?? _cardDark;
             PanelControl pnl = new PanelControl
             {
                 Location = new Point(x, y),
@@ -366,7 +382,7 @@ namespace GunlukRutinOtomasyonu
 
         private LabelControl KpiKartEkle(PanelControl parent, int x, int y, int w, string baslik, string deger, string altYazi, Color degerRengi, Color? kartRengi = null)
         {
-            PanelControl card = KartOlustur(x, y, w, 135, kartRengi);
+            PanelControl card = KartOlustur(x, y, w, 135, _cardDark);
             LabelControl lTitle = new LabelControl
             {
                 Text = baslik,
@@ -439,7 +455,18 @@ namespace GunlukRutinOtomasyonu
             btn.Appearance.Options.UseForeColor = true;
             btn.Appearance.Options.UseFont = true;
         }
-
+        private void KutuKoyuStilVer(DevExpress.XtraEditors.BaseEdit edit)
+        {
+            edit.Properties.Appearance.BackColor = Color.FromArgb(11, 18, 32);   // #0B1220 koyu zemin
+            edit.Properties.Appearance.ForeColor = Color.FromArgb(241, 245, 249); // Beyaza yakın yazı
+            edit.Properties.Appearance.BorderColor = Color.FromArgb(30, 41, 59);  // #1E293B ince çerçeve
+            edit.Properties.Appearance.Options.UseBackColor = true;
+            edit.Properties.Appearance.Options.UseForeColor = true;
+            edit.Properties.Appearance.Options.UseBorderColor = true;
+            edit.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
+            edit.Properties.LookAndFeel.UseDefaultLookAndFeel = false;
+            edit.Properties.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat;
+        }
         private void HatirlaticiTimerBaslat()
         {
             _hatirlaticiTimer = new Timer { Interval = 60000 };
@@ -604,23 +631,13 @@ namespace GunlukRutinOtomasyonu
                 var tamamlandi = gridView1.GetRowCellValue(e.RowHandle, "BugunTamamlandiMi");
                 if (tamamlandi != null && Convert.ToBoolean(tamamlandi))
                 {
-                    e.Appearance.BackColor = Color.FromArgb(220, 252, 231); // #DCFCE7
-                    e.Appearance.ForeColor = Color.FromArgb(20, 83, 45);    // #14532D
+                    e.Appearance.BackColor = Color.FromArgb(16, 48, 42);    // Koyu zümrüt yeşili
+                    e.Appearance.ForeColor = Color.FromArgb(167, 243, 208); // Açık nane yeşili yazı
                 }
             }
         }
 
-        private void gridView1_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e)
-        {
-            if (gridView1.GetFocusedRow() is Aliskanlik secili)
-            {
-                textBaslik.Text = secili.Baslik;
-                cmbKategori.Text = secili.Kategori;
-                timeHedef.Time = DateTime.Today.Add(secili.HedefSaat);
-                textBaslik.Text = string.Empty;
-                textBaslik.Focus();
-            }
-        }
+       
 
         private void btnEkle_Click(object sender, EventArgs e)
         {
@@ -760,20 +777,20 @@ namespace GunlukRutinOtomasyonu
             Color pembeArkaPlan = Color.FromArgb(252, 231, 243); // #FCE7F3
             Color morPembeButon = Color.FromArgb(162, 28, 175);  // #A21CAF
 
-            PanelControl cardMot = KartOlustur(1006, 98, 220, 135, pembeArkaPlan);
+            PanelControl cardMot = KartOlustur(32, 248, 1194, 72, _cardDark);
 
             LabelControl lblBaslik = new LabelControl
             {
                 Text = "GÜNÜN MOTİVASYONU",
-                Location = new Point(16, 16),
-                Appearance = { Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = _primaryColor, Options = { UseFont = true, UseForeColor = true } }
+                Location = new Point(24, 16),
+                Appearance = { Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = Color.FromArgb(245, 158, 11), Options = { UseFont = true, UseForeColor = true } }
             };
 
             LabelControl lblSoz = new LabelControl
             {
                 Text = sozler[_rnd.Next(sozler.Length)],
-                Location = new Point(16, 44),
-                AutoSizeMode = LabelAutoSizeMode.Vertical,
+                Location = new Point(24, 36),
+                AutoSizeMode = LabelAutoSizeMode.Default,
                 Size = new Size(188, 55),
                 Appearance =
         {
@@ -787,8 +804,8 @@ namespace GunlukRutinOtomasyonu
             SimpleButton btnDegistir = new SimpleButton
             {
                 Text = "Başka Söz Göster",
-                Location = new Point(16, 98),
-                Size = new Size(188, 30)
+                Location = new Point(1036, 18),
+                Size = new Size(140, 36),
             };
             ButonStilVer(btnDegistir, _secondaryColor, Color.White);
             btnDegistir.Click += (s, e) =>
