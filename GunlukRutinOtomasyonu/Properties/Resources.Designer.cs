@@ -63,9 +63,19 @@ namespace GunlukRutinOtomasyonu.Properties {
         /// <summary>
         ///   System.Drawing.Bitmap türünde yerelleştirilmiş bir kaynak arar.
         /// </summary>
-        internal static System.Drawing.Bitmap olAFFF {
+        internal static System.Drawing.Bitmap _933230354025051178 {
             get {
-                object obj = ResourceManager.GetObject("olAFFF", resourceCulture);
+                object obj = ResourceManager.GetObject("_933230354025051178", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   System.Drawing.Bitmap türünde yerelleştirilmiş bir kaynak arar.
+        /// </summary>
+        internal static System.Drawing.Bitmap Image1 {
+            get {
+                object obj = ResourceManager.GetObject("Image1", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

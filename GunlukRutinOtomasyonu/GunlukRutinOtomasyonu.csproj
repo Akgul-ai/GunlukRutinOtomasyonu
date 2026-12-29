@@ -110,6 +110,15 @@
   <ItemGroup>
     <None Include="Resources\olAFFF.jpg" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\SADE.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\indir %283%29.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\933230354025051178.jpg" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
        Other similar extension points exist, see Microsoft.Common.targets.

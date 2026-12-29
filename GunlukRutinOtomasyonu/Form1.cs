@@ -178,7 +178,7 @@ namespace GunlukRutinOtomasyonu
 
             // 1. SAYFA: GÜNLÜK PANEL
             _pnlGunluk = new PanelControl { Dock = DockStyle.Fill, BorderStyle = BorderStyles.NoBorder, Appearance = { BackColor = _bgSurface, Options = { UseBackColor = true } } };
-            _pnlGunluk.Appearance.Image = Properties.Resources.olAFFF;
+            _pnlGunluk.Appearance.Image = Properties.Resources._933230354025051178;
             _pnlGunluk.Appearance.Options.UseImage = true;
             _pnlGunluk.ContentImageAlignment = ContentAlignment.MiddleCenter;
             mainArea.Controls.Add(_pnlGunluk);
@@ -188,8 +188,8 @@ namespace GunlukRutinOtomasyonu
             LabelControl lblTitle = new LabelControl
             {
                 Text = "Günlük Panel",
-                Location = new Point(32, 24),
-                Appearance = { Font = new Font("Segoe UI", 18f, FontStyle.Bold), ForeColor = _textDark, Options = { UseFont = true, UseForeColor = true } }
+                Location = new Point(32, 20),
+                Appearance = { Font = new Font("Segoe UI", 18f, FontStyle.Bold), ForeColor = Color.White, Options = { UseFont = true, UseForeColor = true } }
             };
 
             LabelControl lblYilbasiRozet = new LabelControl
@@ -242,7 +242,7 @@ namespace GunlukRutinOtomasyonu
             textBaslik.Parent = cardAdd; textBaslik.Location = new Point(18, 36); textBaslik.Size = new Size(368, 32); textBaslik.Font = new Font("Segoe UI", 9.5f);
             cmbKategori.Parent = cardAdd; cmbKategori.Location = new Point(400, 36); cmbKategori.Size = new Size(206, 32); cmbKategori.Font = new Font("Segoe UI", 9.5f);
             timeHedef.Parent = cardAdd; timeHedef.Location = new Point(620, 36); timeHedef.Size = new Size(140, 32); timeHedef.Font = new Font("Segoe UI", 9.5f);
-            btnEkle.Parent = cardAdd; btnEkle.Text = "+ Ekle"; btnEkle.Location = new Point(1010, 34); btnEkle.Size = new Size(166, 36);
+            btnEkle.Parent = cardAdd; btnEkle.Text = "+ Ekle"; btnEkle.Location = new Point(780, 34); btnEkle.Size = new Size(166, 36);
             ButonStilVer(btnEkle, _primaryColor, Color.White);
 
             cardAdd.Controls.AddRange(new Control[] { l1, l2, l3 });
@@ -617,6 +617,8 @@ namespace GunlukRutinOtomasyonu
                 textBaslik.Text = secili.Baslik;
                 cmbKategori.Text = secili.Kategori;
                 timeHedef.Time = DateTime.Today.Add(secili.HedefSaat);
+                textBaslik.Text = string.Empty;
+                textBaslik.Focus();
             }
         }
 
@@ -694,29 +696,7 @@ namespace GunlukRutinOtomasyonu
         private void CicekliAnimasyonuBaslat()
         {
             MotivasyonKartiEkle();
-            string[] semboller = { "❀", "✿", "🦋", "✨", "❁", "🌸", "🌼" };
-            Color[] renkler =
-            {
-        Color.FromArgb(255, 130, 171), // Pastel pembe
-        Color.FromArgb(255, 193, 7),   // Güneş sarısı
-        Color.FromArgb(149, 117, 205), // Lavanta moru
-        Color.FromArgb(77, 182, 172),  // Nane yeşili
-        Color.FromArgb(255, 152, 0)    // Şeftali turuncusu
-    };
-
-            for (int i = 0; i < 22; i++)
-            {
-                _ucusanlar.Add(new UcusanOge
-                {
-                    X = _rnd.Next(0, this.Width),
-                    Y = _rnd.Next(0, this.Height),
-                    HizY = (float)(_rnd.NextDouble() * 1.2 + 0.5),
-                    HizX = (float)(_rnd.NextDouble() * 0.8 - 0.4),
-                    Boyut = _rnd.Next(12, 22),
-                    Sembol = semboller[_rnd.Next(semboller.Length)],
-                    Renk = renkler[_rnd.Next(renkler.Length)]
-                });
-            }
+            
 
             // Çizimin pürüzsüz olması için DoubleBuffered açalım
             this.SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer, true);
